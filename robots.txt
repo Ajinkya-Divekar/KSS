@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-
+Disallow: /credit-kss-7k3m.html
 Sitemap: https://kothadia-services-supplies.vercel.app/sitemap.xml
