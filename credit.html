@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit policy and acceptance | KSS Bharat</title>
+<meta name="description" content="Credit policy and customer acceptance form for Kothadia Services and Supplies (KSS Bharat).">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#cf4317">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23cf4317%27%2F%3E%3Cpath%20d%3D%27M14%2050C14%2026%2028%2014%2050%2014c0%2024-13%2036-32%2036z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f7f8fa;--soft2:#f4f5f7;--ink:#1e2228;--muted:#5b6470;--line:#e3e6eb;--brand:#cf4317;--brand2:#a8340f;--bad:#c0392b;--ok:#1e7a46;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);background:var(--soft);color:var(--ink);line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand2);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:800 1.6rem/1 var(--sans);letter-spacing:-.03em}
+.logo svg{color:var(--brand)}
+.logo small{display:block;font:600 .66rem var(--sans);letter-spacing:.02em;color:var(--brand);margin-top:2px;white-space:nowrap}
+.back{font-weight:600;font-size:.92rem;color:var(--muted);text-decoration:none;white-space:nowrap}
+.back:hover{color:var(--ink)}
+
+/* intro */
+.intro{background:var(--bg);border-bottom:1px solid var(--line);padding:48px 0 40px}
+.intro h1{font-weight:800;font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.12;letter-spacing:-.02em;max-width:22ch}
+.intro p{color:var(--muted);max-width:60ch;margin-top:14px;font-size:1.05rem}
+.need{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:22px;font-weight:600;font-size:.92rem}
+.need a{color:var(--brand2)}
+
+/* layout */
+.page{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:40px;align-items:start;padding:40px 0 72px}
+.policy{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:40px 44px}
+.policy h2{font-size:1.1rem;font-weight:800;margin:32px 0 8px;letter-spacing:-.01em}
+.policy h2:first-of-type{margin-top:0}
+.policy p,.policy li{color:#363c45;max-width:68ch}
+.policy ul{padding-left:1.2rem;margin-top:6px}
+.policy li{margin:5px 0}
+.policy .sub{margin-top:12px;font-weight:700;color:var(--ink)}
+
+/* form panel */
+aside{position:sticky;top:88px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06)}
+.panel h2{font-size:1.35rem;font-weight:800;letter-spacing:-.01em}
+.panel .hint{color:var(--muted);font-size:.9rem;margin-top:6px}
+.fld{margin-top:18px}
+label,.lbl{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.fld .help{font-size:.82rem;color:var(--muted);margin-top:5px}
+input[type=text],input[type=email],input[type=tel],select,input[type=file]{width:100%;font:500 1rem var(--sans);padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus{border-color:var(--brand);outline:0}
+input[type=file]{padding:9px 10px;cursor:pointer}
+input[type=file]::file-selector-button{font:700 .9rem var(--sans);border:0;background:var(--soft2);color:var(--ink);padding:8px 14px;border-radius:8px;margin-right:12px;cursor:pointer}
+input[type=file]::file-selector-button:hover{background:var(--line)}
+.err{display:none;color:var(--bad);font-size:.82rem;font-weight:600;margin-top:5px}
+.fld.bad .err{display:block}
+.fld.bad input,.fld.bad select{border-color:var(--bad);background:#fdf3f2}
+.decl{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft)}
+.decl input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--brand)}
+.decl label{margin:0;font-weight:500;font-size:.9rem;line-height:1.5}
+.decl.bad{border-color:var(--bad);background:#fdf3f2}
+.btn{display:block;width:100%;margin-top:20px;border:0;cursor:pointer;font:700 1rem var(--sans);padding:15px 26px;border-radius:99px;background:var(--brand);color:#fff;transition:background .2s}
+.btn:hover{background:var(--brand2)}
+.btn[disabled]{opacity:.65;cursor:wait}
+.fine{font-size:.78rem;color:var(--muted);margin-top:14px}
+.top-err{display:none;margin-top:16px;padding:12px 14px;border-radius:10px;background:#fdf3f2;border:1px solid #f0c9c5;color:#8f2a20;font-size:.9rem;font-weight:600}
+.top-err.show{display:block}
+.top-err a{color:inherit}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* success */
+.done{display:none}
+.panel.sent form{display:none}
+.panel.sent .done{display:block}
+.done h2{color:var(--ok)}
+.done p{margin-top:12px;color:#363c45}
+.done dl{margin-top:18px;border-top:1px solid var(--line)}
+.done dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.done dt{color:var(--muted);font-weight:600}
+.done dd{font-weight:700;text-align:right;word-break:break-word}
+
+/* footer */
+footer{background:var(--ink);color:#fff;padding:28px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+footer span{opacity:.7}
+footer a{opacity:.85}
+
+@media (max-width:960px){
+ .page{grid-template-columns:1fr;gap:28px;padding-top:28px}
+ aside{position:static}
+ .policy{padding:28px 22px}
+}
+@media (max-width:520px){
+ .wrap{padding:0 16px}
+ .panel{padding:22px 18px}
+ .intro{padding:36px 0 30px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="/" aria-label="KSS Bharat home"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 21C3 10 9 3 21 3c0 11-6 18-15 18z" fill="currentColor"/></svg><span>KSS<small>Care that shows</small></span></a>
+  <a class="back" href="/">Back to website</a>
+ </div>
+</header>
+
+<section class="intro">
+ <div class="wrap">
+  <h1>Customer credit policy and payment terms</h1>
+  <p>Kothadia Services and Supplies (KSS). Read the policy, choose your credit period, upload your GST certificate and accept the terms.</p>
+  <div class="need">
+   <span>You will need: your GST registration certificate (PDF, JPG or PNG)</span>
+   <a href="#accept">Go to the acceptance form</a>
+  </div>
+ </div>
+</section>
+
+<main class="wrap page">
+ <article class="policy" aria-label="Credit policy">
+  <h2>1. Payment Terms</h2>
+  <p>All customers purchasing goods on credit from Kothadia Services and Supplies (KSS) shall be bound by this Credit Policy. Payments must be made within the approved credit period selected and agreed upon with KSS.</p>
+
+  <h2>2. Credit Period</h2>
+  <p>The applicable credit period shall be as discussed and mutually agreed upon with KSS.</p>
+  <p class="sub">Available credit periods:</p>
+  <ul>
+   <li>Immediate Payment – Upon Delivery</li>
+   <li>7 Days</li>
+   <li>15 Days</li>
+   <li>30 Days</li>
+  </ul>
+  <p style="margin-top:10px">The selected credit period shall be recorded at the time of acceptance and shall apply to the customer’s approved credit facility.</p>
+
+  <h2>3. Delayed Payments &amp; Interest</h2>
+  <ul>
+   <li>Customers must clear all outstanding invoices within the agreed credit period.</li>
+   <li>If payment remains outstanding for more than 30 calendar days after the payment due date, KSS reserves the right to initiate appropriate legal recovery proceedings.</li>
+   <li>KSS shall be entitled to charge interest at 24% per annum on the overdue outstanding amount, calculated from the original due date until actual payment, where the default continues beyond 30 days.</li>
+   <li>The customer shall also be liable for reasonable legal and recovery expenses, wherever legally recoverable.</li>
+  </ul>
+
+  <h2>4. Credit Approval &amp; Supply</h2>
+  <ul>
+   <li>All credit facilities are subject to approval by KSS.</li>
+   <li>KSS reserves the right to revise, reduce, suspend, or withdraw credit facilities depending on payment history and business requirements.</li>
+   <li>KSS may suspend further supplies if previous outstanding payments remain unpaid.</li>
+   <li>No additional credit shall be assumed without approval from KSS.</li>
+  </ul>
+
+  <h2>5. GST Documentation</h2>
+  <ul>
+   <li>Customers availing credit facilities must upload a valid GST registration certificate.</li>
+   <li>The customer is responsible for the authenticity and accuracy of the uploaded document.</li>
+   <li>Any changes in GST registration status must be communicated to KSS.</li>
+  </ul>
+
+  <h2>6. Material Delivery &amp; Complaints</h2>
+  <ul>
+   <li>Customers must inspect supplied material upon delivery.</li>
+   <li>Any shortage, visible damage, or discrepancy must be reported to KSS promptly with supporting evidence.</li>
+   <li>Quality or specification-related complaints must be communicated within a reasonable time.</li>
+   <li>Acceptance of delivery does not waive any rights available under applicable law.</li>
+  </ul>
+
+  <h2>7. Outstanding Payments &amp; Legal Recovery</h2>
+  <ul>
+   <li>KSS reserves the right to issue payment reminders and formal demand notices.</li>
+   <li>In case of continued non-payment, KSS may pursue appropriate legal remedies for recovery of outstanding dues, applicable interest, and permissible recovery expenses.</li>
+   <li>The customer shall remain responsible for all legitimate outstanding dues.</li>
+  </ul>
+
+  <h2>8. Governing Terms</h2>
+  <ul>
+   <li>This Credit Policy shall serve as the primary governing document for credit transactions between KSS and the customer.</li>
+   <li>The policy shall not depend upon separate written payment-term communication to remain applicable.</li>
+   <li>Any specific credit period approved for the customer shall be recorded through the website acceptance process.</li>
+   <li>Any subsequent changes to the agreed credit period must be approved by KSS.</li>
+  </ul>
+
+  <h2>9. Digital Acceptance</h2>
+  <p>By ticking the acceptance checkbox and submitting this page, the customer confirms that they have read, understood, and agreed to the complete Credit Policy of Kothadia Services and Supplies.</p>
+  <p style="margin-top:10px">The digital acceptance record shall be maintained by KSS for documentation and future reference, subject to applicable law.</p>
+
+  <h2>10. Jurisdiction</h2>
+  <p>Any dispute arising out of credit transactions shall be subject to the jurisdiction of competent courts in Pune, Maharashtra, subject to applicable law.</p>
+ </article>
+
+ <aside id="accept">
+  <div class="panel" id="panel">
+   <form id="creditForm" novalidate>
+    <h2>Customer acceptance</h2>
+    <p class="hint">Credit is subject to approval by KSS.</p>
+
+    <div class="fld" data-f="period">
+     <label for="period">Select credit period</label>
+     <select id="period" name="period" required>
+      <option value="">Choose a credit period</option>
+      <option>Immediate Payment – Upon Delivery</option>
+      <option>7 Days</option>
+      <option>15 Days</option>
+      <option>30 Days</option>
+     </select>
+     <p class="help">Credit period as discussed and agreed with KSS.</p>
+     <p class="err">Choose the credit period you agreed with KSS.</p>
+    </div>
+
+    <div class="fld" data-f="gst">
+     <label for="gst">Upload GST certificate</label>
+     <input id="gst" name="gst" type="file" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png" required>
+     <p class="help">Your company’s valid GST registration certificate. PDF, JPG or PNG, up to 3 MB.</p>
+     <p class="err" id="gstErr">Upload your GST certificate.</p>
+    </div>
+
+    <div class="fld" data-f="name">
+     <label for="name">Name of person accepting</label>
+     <input id="name" name="name" type="text" autocomplete="name" maxlength="120" required>
+     <p class="err">Enter your full name.</p>
+    </div>
+
+    <div class="fld" data-f="phone">
+     <label for="phone">Mobile number</label>
+     <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
+     <p class="err">Enter a 10-digit mobile number.</p>
+    </div>
+
+    <div class="fld" data-f="email">
+     <label for="email">Email</label>
+     <input id="email" name="email" type="email" autocomplete="email" maxlength="160" required>
+     <p class="err">Enter a valid email address.</p>
+    </div>
+
+    <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+    <div class="decl" id="decl" data-f="accept">
+     <input id="accept" name="accept" type="checkbox" required>
+     <label for="accept">I hereby confirm that I have read, understood, and accepted all the Credit Policy, Payment Terms, Interest Clauses, and Conditions of Kothadia Services and Supplies.</label>
+    </div>
+    <p class="err" id="acceptErr" style="margin-top:6px">Tick the box to accept the credit policy.</p>
+
+    <button class="btn" id="submit" type="submit">Submit &amp; accept credit policy</button>
+    <div class="top-err" id="topErr" role="alert"></div>
+    <p class="fine">KSS stores your submission, including the time and your IP address, as the digital acceptance record described in clause 9. Your GST certificate is used only to assess your credit facility.</p>
+   </form>
+
+   <div class="done" id="done" tabindex="-1">
+    <h2>Credit policy accepted</h2>
+    <p>Thank you. KSS will verify your GST details and confirm your approved credit period on WhatsApp or email. No credit is available until KSS approves it.</p>
+    <dl>
+     <div><dt>Credit period requested</dt><dd id="dPeriod"></dd></div>
+     <div><dt>Name</dt><dd id="dName"></dd></div>
+     <div><dt>Submitted</dt><dd id="dTime"></dd></div>
+    </dl>
+   </div>
+  </div>
+ </aside>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© 2026 KSS Bharat. Kothadia Services &amp; Supplies</span>
+  <span>Questions? <a href="https://wa.me/918830449591">WhatsApp +91 88304 49591</a></span>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var POLICY_VERSION='2026-11-27';
+ var ENDPOINT='/api/credit';
+ var MAX=3*1024*1024;
+ var $=function(s){return document.querySelector(s)};
+ var form=$('#creditForm'),btn=$('#submit'),topErr=$('#topErr');
+
+ function setBad(key,bad,msg){
+  var box=document.querySelector('[data-f="'+key+'"]');
+  if(!box)return;
+  box.classList.toggle('bad',bad);
+  if(msg){var e=box.querySelector('.err');if(e)e.textContent=msg}
+ }
+ function phoneDigits(v){
+  var d=String(v).replace(/[^\d]/g,'');
+  if(d.length===12&&d.indexOf('91')===0)d=d.slice(2);
+  if(d.length===11&&d.charAt(0)==='0')d=d.slice(1);
+  return d;
+ }
+ function fileKind(f){
+  var n=f.name.toLowerCase();
+  if(/\.pdf$/.test(n))return 'pdf';
+  if(/\.(jpe?g)$/.test(n))return 'jpg';
+  if(/\.png$/.test(n))return 'png';
+  return '';
+ }
+ function validate(){
+  var ok=true,first=null;
+  function mark(key,bad,msg,el){setBad(key,bad,msg);if(bad){ok=false;if(!first)first=el}}
+  mark('period',!$('#period').value,null,$('#period'));
+  var f=$('#gst').files[0];
+  var fb=false,fm='';
+  if(!f){fb=true;fm='Upload your GST certificate.'}
+  else if(!fileKind(f)){fb=true;fm='Upload a PDF, JPG or PNG file.'}
+  else if(f.size>MAX){fb=true;fm='File is too large. Upload a file under 3 MB.'}
+  else if(f.size===0){fb=true;fm='This file is empty. Choose another file.'}
+  mark('gst',fb,fm,$('#gst'));
+  mark('name',$('#name').value.trim().length<2,null,$('#name'));
+  mark('phone',!/^[6-9]\d{9}$/.test(phoneDigits($('#phone').value)),null,$('#phone'));
+  mark('email',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#email').value.trim()),null,$('#email'));
+  var acc=$('#accept').checked;
+  $('#decl').classList.toggle('bad',!acc);
+  $('#acceptErr').style.display=acc?'none':'block';
+  if(!acc){ok=false;if(!first)first=$('#accept')}
+  if(first)first.focus();
+  return ok;
+ }
+ $('#acceptErr').style.display='none';
+
+ ['period','gst','name','phone','email'].forEach(function(id){
+  var el=$('#'+id);
+  el.addEventListener('change',function(){setBad(id,false)});
+  el.addEventListener('input',function(){setBad(id,false)});
+ });
+ $('#accept').addEventListener('change',function(){
+  $('#decl').classList.toggle('bad',!this.checked);
+  $('#acceptErr').style.display=this.checked?'none':'block';
+ });
+
+ function readB64(file){
+  return new Promise(function(res,rej){
+   var r=new FileReader();
+   r.onload=function(){var s=String(r.result);res(s.slice(s.indexOf(',')+1))};
+   r.onerror=function(){rej(new Error('read'))};
+   r.readAsDataURL(file);
+  });
+ }
+ function showErr(msg){
+  topErr.innerHTML=msg;topErr.classList.add('show');
+ }
+
+ form.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  topErr.classList.remove('show');
+  if(!validate())return;
+  var file=$('#gst').files[0];
+  btn.disabled=true;btn.textContent='Submitting…';
+  readB64(file).then(function(b64){
+   var payload={
+    name:$('#name').value.trim(),
+    phone:phoneDigits($('#phone').value),
+    email:$('#email').value.trim(),
+    period:$('#period').value,
+    accepted:true,
+    policyVersion:POLICY_VERSION,
+    website:$('#website').value,
+    file:{name:file.name,data:b64}
+   };
+   return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
+    .then(function(x){
+     if(!x.ok)throw new Error(x.j&&x.j.error?x.j.error:'send');
+     $('#dPeriod').textContent=payload.period;
+     $('#dName').textContent=payload.name;
+     $('#dTime').textContent=new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+     $('#panel').classList.add('sent');
+     var d=$('#done');d.focus();
+     d.scrollIntoView({block:'start',behavior:'smooth'});
+    });
+  }).catch(function(e){
+   btn.disabled=false;btn.innerHTML='Submit &amp; accept credit policy';
+   var m=e&&e.message&&e.message!=='send'&&e.message!=='read'&&e.message!=='Failed to fetch'?e.message:'We could not send your form.';
+   showErr(m+' Please try again, or send your GST certificate and details on <a href="https://wa.me/918830449591">WhatsApp</a>.');
+  });
+ });
+})();
+</script>
+</body>
+</html>
