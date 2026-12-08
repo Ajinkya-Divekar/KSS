@@ -75,16 +75,24 @@ input[type=file]::file-selector-button:hover{background:var(--line)}
 .top-err a{color:inherit}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
-/* success */
-.done{display:none}
+/* success + toast */
+.done{display:none;text-align:center}
 .panel.sent form{display:none}
 .panel.sent .done{display:block}
-.done h2{color:var(--ok)}
-.done p{margin-top:12px;color:#363c45}
-.done dl{margin-top:18px;border-top:1px solid var(--line)}
-.done dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
-.done dt{color:var(--muted);font-weight:600}
+.tick{width:68px;height:68px;border-radius:50%;background:#e8f5ee;color:var(--ok);display:grid;place-items:center;margin:0 auto 16px}
+.done h2{color:var(--ok);font-size:1.45rem;letter-spacing:-.01em}
+.done p{margin-top:12px;color:#363c45;font-size:.95rem}
+.done dl{margin-top:20px;border-top:1px solid var(--line);text-align:left}
+.done dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.done dt{color:var(--muted);font-weight:600;flex:none}
 .done dd{font-weight:700;text-align:right;word-break:break-word}
+.linkbtn{background:none;border:0;color:var(--muted);font:600 .85rem var(--sans);text-decoration:underline;cursor:pointer;margin-top:16px;padding:6px}
+.linkbtn:hover{color:var(--ink)}
+.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-16px);z-index:50;width:max-content;max-width:min(92vw,520px);padding:14px 14px 14px 18px;border-radius:12px;color:#fff;font-weight:600;font-size:.92rem;line-height:1.45;display:flex;gap:14px;align-items:flex-start;box-shadow:0 10px 30px rgba(16,24,40,.28);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast.ok{background:var(--ok)}
+.toast.err{background:var(--bad)}
+.toast button{background:none;border:0;color:#fff;font:400 1.3rem/1 var(--sans);cursor:pointer;opacity:.85;padding:0 2px}
 
 /* footer */
 footer{background:var(--ink);color:#fff;padding:28px 0;font-size:.88rem}
@@ -102,7 +110,7 @@ footer a{opacity:.85}
  .panel{padding:22px 18px}
  .intro{padding:36px 0 30px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.toast{transition:none}}
 </style>
 </head>
 <body>
@@ -238,7 +246,7 @@ footer a{opacity:.85}
      <p class="err">Enter a valid email address.</p>
     </div>
 
-    <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="hp" aria-hidden="true"><label for="hp_trap">Leave this field empty</label><input id="hp_trap" name="hp_trap" type="text" tabindex="-1" autocomplete="off"></div>
 
     <div class="decl" id="decl" data-f="accept">
      <input id="accept" name="accept" type="checkbox" required>
@@ -251,14 +259,19 @@ footer a{opacity:.85}
     <p class="fine">KSS stores your submission, including the time and your IP address, as the digital acceptance record described in clause 9. Your GST certificate is used only to assess your credit facility.</p>
    </form>
 
-   <div class="done" id="done" tabindex="-1">
-    <h2>Credit policy accepted</h2>
-    <p>Thank you. KSS will verify your GST details and confirm your approved credit period on WhatsApp or email. No credit is available until KSS approves it.</p>
+   <div class="done" id="done" tabindex="-1" role="status">
+    <div class="tick" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2 id="doneTitle">Form submitted successfully</h2>
+    <p id="doneMsg"></p>
     <dl>
+     <div><dt>Reference</dt><dd id="dRef"></dd></div>
      <div><dt>Credit period requested</dt><dd id="dPeriod"></dd></div>
      <div><dt>Name</dt><dd id="dName"></dd></div>
      <div><dt>Submitted</dt><dd id="dTime"></dd></div>
     </dl>
+    <button class="btn" id="dl" type="button">Download your copy (PDF)</button>
+    <p class="fine">You do not need to submit this form again. No credit applies until KSS approves it.</p>
+    <button class="linkbtn" id="again" type="button">Not you? Submit a different response</button>
    </div>
   </div>
  </aside>
@@ -271,14 +284,45 @@ footer a{opacity:.85}
  </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastX" aria-label="Dismiss">&times;</button></div>
+
 <script>
 (function(){
  var POLICY_VERSION='2026-11-27';
  var ENDPOINT='/api/credit';
  var MAX=3*1024*1024;
+ var STORE='kss_credit_submission';
  var $=function(s){return document.querySelector(s)};
- var form=$('#creditForm'),btn=$('#submit'),topErr=$('#topErr');
+ var form=$('#creditForm'),btn=$('#submit'),topErr=$('#topErr'),panel=$('#panel'),toast=$('#toast');
+ var toastTimer=null,current=null;
+ var BTN_LABEL='Submit & accept credit policy';
 
+ /* ---------- notifications ---------- */
+ function showToast(type,msg,sticky){
+  clearTimeout(toastTimer);
+  toast.className='toast '+type;
+  toast.setAttribute('role',type==='err'?'alert':'status');
+  $('#toastMsg').textContent=msg;
+  requestAnimationFrame(function(){toast.classList.add('show')});
+  if(!sticky)toastTimer=setTimeout(hideToast,8000);
+ }
+ function hideToast(){toast.classList.remove('show')}
+ $('#toastX').addEventListener('click',hideToast);
+ function showErr(msg){topErr.textContent=msg;topErr.classList.add('show')}
+ function clearErr(){topErr.textContent='';topErr.classList.remove('show')}
+
+ /* ---------- saved submission (so a reload does not invite a resend) ---------- */
+ function save(rec){try{localStorage.setItem(STORE,JSON.stringify(rec))}catch(e){}}
+ function load(){
+  try{
+   var r=JSON.parse(localStorage.getItem(STORE)||'null');
+   if(r&&r.ref&&r.pdf&&r.pdf.data)return r;
+  }catch(e){}
+  return null;
+ }
+ function clearSaved(){try{localStorage.removeItem(STORE)}catch(e){}}
+
+ /* ---------- form helpers ---------- */
  function setBad(key,bad,msg){
   var box=document.querySelector('[data-f="'+key+'"]');
   if(!box)return;
@@ -339,16 +383,67 @@ footer a{opacity:.85}
    r.readAsDataURL(file);
   });
  }
- function showErr(msg){
-  topErr.innerHTML=msg;topErr.classList.add('show');
+
+ /* ---------- success screen ---------- */
+ function txt(t){return document.createTextNode(t)}
+ function showDone(rec,restored){
+  current=rec;
+  $('#dRef').textContent=rec.ref;
+  $('#dPeriod').textContent=rec.period;
+  $('#dName').textContent=rec.name;
+  $('#dTime').textContent=rec.when;
+  $('#doneTitle').textContent=restored?'Form already submitted':'Form submitted successfully';
+  var m=$('#doneMsg');
+  m.textContent='';
+  m.appendChild(txt(restored?'We already have your submission. ':'Your form has been sent to KSS. '));
+  if(rec.confirmationSent){
+   m.appendChild(txt('A confirmation with a PDF copy of your form was emailed to '));
+   var st=document.createElement('strong');st.textContent=rec.email;m.appendChild(st);
+   m.appendChild(txt('. '));
+  }else{
+   m.appendChild(txt('We could not email you a confirmation, so please download your copy below. '));
+  }
+  m.appendChild(txt('KSS will review your GST certificate and get back to you soon.'));
+  panel.classList.add('sent');
  }
 
+ $('#dl').addEventListener('click',function(){
+  if(!current||!current.pdf)return;
+  try{
+   var bin=atob(current.pdf.data),u=new Uint8Array(bin.length);
+   for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+   var url=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));
+   var a=document.createElement('a');
+   a.href=url;a.download=current.pdf.filename;
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(function(){URL.revokeObjectURL(url)},5000);
+  }catch(e){
+   showToast('err','We could not download the PDF. Please check your email for your copy.',true);
+  }
+ });
+
+ $('#again').addEventListener('click',function(){
+  clearSaved();current=null;
+  panel.classList.remove('sent');
+  form.reset();clearErr();hideToast();
+  document.querySelectorAll('.fld.bad').forEach(function(n){n.classList.remove('bad')});
+  $('#decl').classList.remove('bad');$('#acceptErr').style.display='none';
+  btn.disabled=false;btn.textContent=BTN_LABEL;
+  $('#name').focus();
+ });
+
+ var saved=load();
+ if(saved)showDone(saved,true);
+
+ /* ---------- submit ---------- */
  form.addEventListener('submit',function(ev){
   ev.preventDefault();
-  topErr.classList.remove('show');
-  if(!validate())return;
+  if(btn.disabled)return;
+  clearErr();hideToast();
+  if(!validate()){showErr('Please check the highlighted fields and try again.');return}
   var file=$('#gst').files[0];
-  btn.disabled=true;btn.textContent='Submitting…';
+  btn.disabled=true;btn.textContent='Submitting, please wait…';
+
   readB64(file).then(function(b64){
    var payload={
     name:$('#name').value.trim(),
@@ -357,24 +452,35 @@ footer a{opacity:.85}
     period:$('#period').value,
     accepted:true,
     policyVersion:POLICY_VERSION,
-    website:$('#website').value,
+    website:$('#hp_trap').value,
     file:{name:file.name,data:b64}
    };
-   return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
+   var ctl=('AbortController' in window)?new AbortController():null;
+   var timer=setTimeout(function(){if(ctl)ctl.abort()},60000);
+   return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctl?ctl.signal:undefined})
+    .then(function(r){
+     clearTimeout(timer);
+     return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,status:r.status,j:j}});
+    })
     .then(function(x){
-     if(!x.ok)throw new Error(x.j&&x.j.error?x.j.error:'send');
-     $('#dPeriod').textContent=payload.period;
-     $('#dName').textContent=payload.name;
-     $('#dTime').textContent=new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
-     $('#panel').classList.add('sent');
-     var d=$('#done');d.focus();
+     if(!x.ok){var e=new Error((x.j&&x.j.error)||(x.status===404?'The form service is not available right now.':'We could not send your form.'));e.server=true;throw e}
+     if(!x.j||!x.j.ref||!x.j.pdf)throw new Error('Something went wrong on our side. Your form may not have been sent, so please try again.');
+     var rec={ref:x.j.ref,name:payload.name,email:payload.email,period:payload.period,when:x.j.when||new Date().toLocaleString('en-IN'),confirmationSent:!!x.j.confirmationSent,pdf:x.j.pdf};
+     save(rec);
+     showDone(rec,false);
+     showToast('ok',rec.confirmationSent?'Form submitted successfully. A confirmation was emailed to '+rec.email+'.':'Form submitted successfully. Please download your copy below.');
+     var d=$('#done');d.focus({preventScroll:true});
      d.scrollIntoView({block:'start',behavior:'smooth'});
     });
   }).catch(function(e){
-   btn.disabled=false;btn.innerHTML='Submit &amp; accept credit policy';
-   var m=e&&e.message&&e.message!=='send'&&e.message!=='read'&&e.message!=='Failed to fetch'?e.message:'We could not send your form.';
-   showErr(m+' Please try again, or send your GST certificate and details on <a href="https://wa.me/918830449591">WhatsApp</a>.');
+   btn.disabled=false;btn.textContent=BTN_LABEL;
+   var m;
+   if(e&&e.name==='AbortError')m='The request took too long.';
+   else if(e&&e.message&&e.message!=='read'&&e.message!=='Failed to fetch'&&e.message!=='Load failed')m=e.message;
+   else if(e&&e.message==='read')m='We could not read your file.';
+   else m='We could not reach the server. Please check your internet connection.';
+   showErr('Your form was not sent. '+m);
+   showToast('err','Your form was not sent. '+m+' Please try again.',true);
   });
  });
 })();
