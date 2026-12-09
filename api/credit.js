@@ -14,13 +14,18 @@
 //   RESEND_API_KEY   required
 //   FROM_EMAIL       e.g.  KSS Credit Form <no-reply@ksstissue.com>   (domain verified in Resend)
 //   TO_EMAIL         optional, defaults to info@ksstissue.com
-//   ALLOWED_ORIGINS  optional, comma separated, e.g. https://your-site.vercel.app
+//   ALLOWED_ORIGINS  optional, comma separated, e.g. https://ksstissue.com
+//   plus the Upstash Redis variables and CREDIT_LINK_SECRET used by lib/credit-store.js
+//
+// Each form link (/credit/<id>) can be submitted only once: the id is claimed before anything is sent,
+// and handed back if the approval email cannot be sent.
 
 const crypto = require('crypto');
 const { buildCreditPdf } = require('../lib/credit-pdf.js');
+const store = require('../lib/credit-store.js');
 
 const MAX_BYTES = 3 * 1024 * 1024;
-const PERIODS = ['Immediate Payment \u2013 Upon Delivery', '7 Days', '15 Days', '30 Days'];
+const PERIODS = store.PERIODS;
 
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -119,7 +124,7 @@ function confirmationMail(d) {
       ['Submitted', d.when],
     ])}
     <p style="margin:0 0 10px">A PDF copy of your submitted form is attached to this email for your records.</p>
-    <p style="margin:0 0 10px;font-size:13px;color:#5b6470">Please note that no credit applies until KSS approves it. You do not need to submit the form again. If you have a question, reply to this email.</p>
+    <p style="margin:0 0 10px;font-size:13px;color:#5b6470">Please note that no credit applies until KSS approves it. You do not need to submit the form again, as this agreement applies to all further deals between KSS and you. If you have a question, reply to this email.</p>
     <p style="margin:16px 0 0">Regards,<br>Kothadia Services and Supplies</p>
   </div>`;
   return { subject: `We received your credit form (Ref ${d.ref})`, html };
@@ -149,6 +154,9 @@ module.exports = async (req, res) => {
   // Honeypot: bots fill this in. Pretend success and drop it.
   if (b.website) return res.status(200).json({ ok: true, dropped: true });
 
+  const id = String(b.id || '');
+  if (!store.isValidId(id)) return res.status(410).json({ status: 'invalid', error: 'This link is no longer active.' });
+
   const name = oneLine(b.name || '').slice(0, 120);
   const email = oneLine(b.email || '').slice(0, 160);
   const phone = String(b.phone || '').replace(/\D/g, '').slice(0, 15);
@@ -168,6 +176,15 @@ module.exports = async (req, res) => {
   if (buf.length > MAX_BYTES) return res.status(413).json({ error: 'File is too large. Upload a file under 3 MB.' });
   const kind = sniff(buf);
   if (!kind) return res.status(400).json({ error: 'Upload a PDF, JPG or PNG file.' });
+
+  // Claim the one-time link before sending anything. Only one submission can win.
+  try {
+    const c = await store.claim(id);
+    if (c === 'used') return res.status(409).json({ status: 'used', error: 'This form has already been submitted.' });
+    if (c !== 'ok') return res.status(410).json({ status: 'invalid', error: 'This link is no longer active.' });
+  } catch (e) {
+    return res.status(503).json({ error: 'The service is busy. Please try again in a moment.' });
+  }
 
   const now = new Date();
   const ymd = now.toISOString().slice(2, 10).replace(/-/g, '');
@@ -189,6 +206,7 @@ module.exports = async (req, res) => {
     pdf = buildCreditPdf(d);
   } catch (e) {
     console.error('PDF error', e);
+    await store.release(id);
     return res.status(500).json({ error: 'We could not prepare your form copy. Please try again.' });
   }
   const pdfName = `KSS-Credit-Policy-Acceptance-${ref}.pdf`;
@@ -212,6 +230,7 @@ module.exports = async (req, res) => {
       ],
     });
   } catch (e) {
+    await store.release(id);
     return res.status(502).json({ error: 'We could not send your form.' });
   }
 
@@ -231,6 +250,8 @@ module.exports = async (req, res) => {
   } catch (e) {
     confirmationSent = false;
   }
+
+  await store.finalize(id, { ref, when });
 
   return res.status(200).json({ ok: true, ref, when, confirmationSent, pdf: { filename: pdfName, data: pdfB64 } });
 };
