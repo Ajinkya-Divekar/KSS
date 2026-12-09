@@ -8,6 +8,6 @@
   "rewrites": [
     { "source": "/inquire", "destination": "/" },
     { "source": "/inquire/", "destination": "/" },
-    { "source": "/credit/:id", "destination": "/credit-kss-7k3m.html" }
+    { "source": "/credit/:id", "destination": "/credit-kss-7k3m" }
   ]
 }
