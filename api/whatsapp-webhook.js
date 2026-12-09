@@ -140,10 +140,18 @@ async function sendText(to, text) {
 
 async function handleMessage(message) {
   const sender = normalisePhone(message.from);
-  const admin = normalisePhone(process.env.WHATSAPP_ADMIN_PHONE);
 
-  // Only the authorised KSS number can use the bot.
-  if (!admin || sender !== admin) return;
+  const admins = String(
+    process.env.WHATSAPP_ADMIN_PHONES ||
+    process.env.WHATSAPP_ADMIN_PHONE ||
+    ''
+  )
+    .split(',')
+    .map(normalisePhone)
+    .filter(Boolean);
+
+  // Only authorised KSS numbers can use the bot.
+  if (!admins.includes(sender)) return;
 
   const text = (message.text?.body || '').trim().toLowerCase();
 
@@ -269,3 +277,4 @@ module.exports = async (req, res) => {
     return res.status(500).json({ error: 'Webhook processing failed' });
   }
 };
+
